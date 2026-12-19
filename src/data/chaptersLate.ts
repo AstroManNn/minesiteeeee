@@ -152,6 +152,32 @@ export const LATE_CHAPTERS: Chapter[] = [
         warning: 'Проверьте, что включены слоты под тотем или надёжное зелье медленного падения — True Ending легко сбрасывает в бездну.',
         prerequisites: ['q-exp-endrem'],
       },
+      {
+        id: 'q-exp-raids',
+        chapterId: 'ch-explore',
+        title: 'Рейды, караваны и новые разбойники',
+        mod: 'Illager Invasion · It Takes a Pillage · Caravans · Platinum Trim',
+        difficulty: 'Средний',
+        category: 'Бой и RPG',
+        estimatedTime: '20 мин',
+        summary:
+          'Переживите усиленные набеги и аванпосты, добудьте новые тотемы и декоративные отделки брони.',
+        whyItMatters:
+          'Обычные рейды с Illager Invasion и It Takes a Pillage превращаются в полноценные мини-ивенты с алхимиками, архимагами и богатой добычей.',
+        steps: [
+          { id: 's-rd-1', label: 'Укрепите любимую деревню стеной и парой големов (Golem Overhaul) до запуска рейда' },
+          { id: 's-rd-2', label: 'Зачистите лагерь или башню из It Takes a Pillage, чтобы собрать трофеи и ресурсы' },
+          { id: 's-rd-3', label: 'Познакомьтесь с бродячим караваном Caravans и проверьте редкие товары за изумруды' },
+          { id: 's-rd-4', label: 'Добудьте редкие чародейские/платиновые шаблоны и украсьте броню (Platinum Trim)' },
+        ],
+        keyItems: ['Тотем бессмертия', 'Щит против арбалетов', 'Изумруды для каравана'],
+        nuances: [
+          'Новые разбойники умеют кидать зелья, ставить ловушки и усиливать союзников — в первую очередь фокусируйте магов и лекарей.',
+          'Если хотите пофармить тотемы, стройте точку рейда подальше от основной торговой деревни.',
+        ],
+        warning: 'Активируя Bad Omen в деревне из Better Village, будьте готовы к гораздо более плотным волнам врагов.',
+        prerequisites: ['q-exp-dungeons'],
+      },
     ],
   },
   {
@@ -319,6 +345,31 @@ export const LATE_CHAPTERS: Chapter[] = [
         ],
         prerequisites: ['q-rpg-alloys'],
       },
+      {
+        id: 'q-rlm-golems',
+        chapterId: 'ch-realms',
+        title: 'Опасные мобы и новые защитники: Overhaul-серия',
+        mod: 'Creeper Overhaul · Spider Overhaul · Golem Overhaul',
+        difficulty: 'Средний',
+        category: 'Исследование',
+        estimatedTime: '15 мин',
+        summary:
+          'Разберитесь, какие новые криперы и пауки опаснее ванильных, и соберите собственных големов для защиты базы.',
+        whyItMatters:
+          'В ночных походах и данжах знание повадок обновлённых мобов спасает от нелепых смертей, а големы реально держат периметр деревни.',
+        steps: [
+          { id: 's-ov-1', label: 'Изучите рецепты новых големов через поиск @golemoverhaul в REI (медный, угольный, соломенный и др.)' },
+          { id: 's-ov-2', label: 'Постройте хотя бы одного защитного голема рядом с входом на базу или фермой жителей' },
+          { id: 's-ov-3', label: 'Соблюдайте дистанцию против биомных криперов (Creeper Overhaul) — многие взрываются с эффектами или быстрее сближаются' },
+          { id: 's-ov-4', label: 'В пещерах и джунглях не стойте под потолком — Spider Overhaul делает пауков намного опаснее в тесных туннелях' },
+        ],
+        keyItems: ['Големы Golem Overhaul', 'Щит / отбрасывание', 'Факелы для освещения базы'],
+        nuances: [
+          'Часть големов из Golem Overhaul выполняет мирные функции или помогает отбиваться от мелких набегов рейдеров.',
+          'Ставьте вокруг базы плотную линию освещения — благодаря LambDynamicLights удобно сразу видеть тёмные карманы.',
+        ],
+        prerequisites: ['q-exp-biomes'],
+      },
     ],
   },
   {
@@ -465,6 +516,32 @@ export const LATE_CHAPTERS: Chapter[] = [
         command: 'peripherals',
         prerequisites: ['q-tech-ae2-start'],
       },
+      {
+        id: 'q-tech-storage-links',
+        chapterId: 'ch-tech',
+        title: 'Беспроводная энергия Powah и диагностика TPS',
+        mod: 'Powah · Spark',
+        difficulty: 'Продвинутый',
+        category: 'Техно',
+        estimatedTime: '15 мин',
+        summary:
+          'Избавьтесь от длинных проводов с помощью Ender Cell и Player Transmitter и научитесь быстро искать источники лагов на базе.',
+        whyItMatters:
+          'Когда на базе одновременно работают AE2, Tech Reborn, реакторы и компьютеры CC: Tweaked, беспроводная сеть экономит часы прокладки кабелей.',
+        steps: [
+          { id: 's-sl-1', label: 'Скрафтите Ender Cell и вставьте внутрь несколько Energy Cell для расширения буфера энергии' },
+          { id: 's-sl-2', label: 'Подключите Ender Gate к удалённым машинам, реакторам или Ad Astra — питание пойдёт без проводов' },
+          { id: 's-sl-3', label: 'Соберите Player Transmitter с Binding Card (ПКМ по карте), чтобы автоматически заряжать реактивный ранец и инструменты в инвентаре' },
+          { id: 's-sl-4', label: 'Запустите /spark tps и при просадках FPS/TPS — /spark profiler start --timeout 30' },
+        ],
+        keyItems: ['Ender Cell', 'Ender Gate', 'Player Transmitter', 'Binding Card'],
+        nuances: [
+          'Dimensional Binding Card позволяет заряжать ваш Jet Suit и электроинструменты даже в Незере, Энде и на Луне!',
+          'Если AE2 или компьютеры CC: Tweaked начинают просаживать TPS, именно отчёт `/spark` точно покажет проблемный блок или сущность.',
+        ],
+        command: '/spark profiler start --timeout 30',
+        prerequisites: ['q-tech-powah'],
+      },
     ],
   },
   {
@@ -603,6 +680,32 @@ export const LATE_CHAPTERS: Chapter[] = [
         ],
         rewardGoal: 'Полное прохождение сборки Minecraft 1.21.1 Fabric!',
         prerequisites: ['q-sp-planets', 'q-rlm-bomd', 'q-tech-ae2-auto'],
+      },
+      {
+        id: 'q-sp-glacio-base',
+        chapterId: 'ch-space',
+        title: 'Постоянная колония на Glacio и логистика с Землёй',
+        mod: 'Ad Astra · Waystones · AE2 · Powah',
+        difficulty: 'Эндгейм',
+        category: 'Космос',
+        estimatedTime: '25 мин',
+        summary:
+          'Обустройте финальную жилую базу на ледяной планете с естественной атмосферой и свяжите её со складом на Земле.',
+        whyItMatters:
+          'Glacio — единственная планета Ad Astra, где можно свободно дышать без скафандра, и идеальное место для музея трофеев и добычи Ice Shard.',
+        steps: [
+          { id: 's-gl-1', label: 'Привезите на Glacio Waystone, запас блоков для купола и зарядный терминал (Ender Gate Powah)' },
+          { id: 's-gl-2', label: 'Постройте герметичный аванпост (и по желанию Oxygen Distributor для декора/тепла) и отметьте его на JourneyMap' },
+          { id: 's-gl-3', label: 'Проложите беспроводную связь с основной базой (Waystone или Quantum Bridge AE2)' },
+          { id: 's-gl-4', label: 'Добудьте залежи Ice Shard для массового производства Cryo Fuel и оформите зал с трофеями боссов' },
+        ],
+        keyItems: ['Waystone', 'Ice Shard', 'Cryo Fuel', 'Quantum Ring / Ender Gate'],
+        nuances: [
+          'На Glacio встречаются богатые залежи почти всех руд — при наличии молота с Fortune III отсюда удобно снабжать автокрафт AE2.',
+          'Если играете с несколькими друзьями, поставьте общий Sharestone разных цветов для Земной базы, космопорта и Глацио.',
+        ],
+        tip: 'Попробуйте привезти на Glacio уютную мебель Cozy Home и картину из Too Many Paintings — получится эффектная научная станция.',
+        prerequisites: ['q-sp-planets'],
       },
     ],
   },

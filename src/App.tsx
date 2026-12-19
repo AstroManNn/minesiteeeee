@@ -15,7 +15,12 @@ import { AD_ASTRA_PLANETS, BOSS_LIST, END_REMASTERED_EYES } from './data/bosses'
 import { ALL_QUESTS, CHAPTERS, CHAPTERS_BY_ID, QUESTS_BY_ID } from './data/chapters';
 import { PACKING_KITS, WIKI_ARTICLES } from './data/guideData';
 import { CLEANUP_ACTIONS, NEW_MODS_TO_ADD } from './data/packInfo';
-import type { PackingKit, ProgressState, Quest, WorkspaceView } from './types/quest';
+import type {
+  PackingKit,
+  ProgressState,
+  Quest,
+  WorkspaceView,
+} from './types/quest';
 import {
   countChapterProgress,
   countCompletedKits,

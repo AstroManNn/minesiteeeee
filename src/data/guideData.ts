@@ -337,6 +337,100 @@ export const PACKING_KITS: PackingKit[] = [
       },
     ],
   },
+  {
+    id: 'kit-raids',
+    title: 'Штурм рейдов, аванпостов и When Dungeons Arise',
+    group: 'Боссы',
+    difficulty: 'Средний',
+    estimatedPrep: '12 мин',
+    summary:
+      'Комплект для зачистки гигантских крепостей, воздушных кораблей и усиленных волн разбойников Illager Invasion и It Takes a Pillage.',
+    warning:
+      'В крупных данжах спавнеры стоят очень плотно — сначала ломайте или засвечивайте их, потом собирайте сундуки.',
+    relatedChapterId: 'ch-explore',
+    relatedQuestId: 'q-exp-raids',
+    sections: [
+      {
+        title: 'Оружие и выживание',
+        items: [
+          { id: 'rd-shield', label: 'Щит (блокирует залпы арбалетов и снаряды магов)', qty: '1 шт', critical: true },
+          { id: 'rd-bow', label: 'Лук Simply Bows / Too Many Bows для снятия башенных стрелков', qty: '1 шт', critical: true },
+          { id: 'rd-milk', label: 'Ведро молока / противоядие (от зелий алхимиков)', qty: '2 шт' },
+          { id: 'rd-totem', label: 'Тотем бессмертия или золотые яблоки', qty: '4+ шт' },
+        ],
+      },
+      {
+        title: 'Зачистка и вынос лута',
+        items: [
+          { id: 'rd-torches', label: 'Факелы (быстро глушить спавнеры в замках)', qty: '3 стака', critical: true },
+          { id: 'rd-backpack', label: 'Traveler’s Backpack (с запасом места под реликвии)', qty: '1 шт' },
+          { id: 'rd-food', label: 'Еда Farmer’s Delight с эффектом Comfort', qty: '24 шт' },
+          { id: 'rd-blocks', label: 'Блоки и крюк Toffy’s Hooks для штурма этажей', qty: '2 стака' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'kit-nether-fortress',
+    title: 'Незер, Бастионы и BetterNether',
+    group: 'Измерения',
+    difficulty: 'Средний',
+    estimatedPrep: '12 мин',
+    summary:
+      'Сборы для долгой разведки переработанных крепостей YUNG’s, пиглинских бастионов и биомов BetterNether без потери лута в лаве.',
+    warning:
+      'Наденьте хотя бы одну золотую вещь до входа в бастион — и заранее поставьте защищённый Waystone у портала!',
+    relatedChapterId: 'ch-explore',
+    relatedQuestId: 'q-exp-nether',
+    sections: [
+      {
+        title: 'Защита от огня и пиглинов',
+        items: [
+          { id: 'nf-gold', label: 'Золотой шлем или ботинки (чтобы пиглины не агрились)', qty: '1 шт', critical: true },
+          { id: 'nf-fireres', label: 'Зелья огнестойкости (8 мин — маст-хэв в бастионе)', qty: '4 шт', critical: true },
+          { id: 'nf-shield', label: 'Щит (отражает шары гастов и залпы пиглинов)', qty: '1 шт' },
+          { id: 'nf-lava-tank', label: 'Бак воды или огнестойкие блоки (обсидиан/булыжник)', qty: '2 стака' },
+        ],
+      },
+      {
+        title: 'Навигация и добыча',
+        items: [
+          { id: 'nf-waystone', label: 'Waystone + булыжник для будки от гастов', qty: '1 шт', critical: true },
+          { id: 'nf-pick', label: 'Кирка / молот с Fortune для Cincinnasite и Nether Ruby', qty: '1 шт' },
+          { id: 'nf-food', label: 'Сытная еда + вино Vinery на регенерацию', qty: '24 шт' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'kit-ocean-aquatic',
+    title: 'Глубоководная экспедиция (Hybrid Aquatic и Tide)',
+    group: 'Измерения',
+    difficulty: 'Новичок',
+    estimatedPrep: '10 мин',
+    summary:
+      'Подготовка к охоте за морскими трофеями, подводным руинам, жемчугу и редкой глубоководной рыбе.',
+    relatedChapterId: 'ch-cozy',
+    relatedQuestId: 'q-cozy-aquatic',
+    sections: [
+      {
+        title: 'Дыхание и видимость под водой',
+        items: [
+          { id: 'oa-resp', label: 'Шлем с Respiration III и Aqua Affinity (или зелья дыхания)', qty: '3+ шт', critical: true },
+          { id: 'oa-night', label: 'Зелья ночного зрения (глубоко под водой темно)', qty: '2 шт' },
+          { id: 'oa-strider', label: 'Ботинки с Depth Strider для ухода от акул', qty: '1 пара' },
+        ],
+      },
+      {
+        title: 'Снасти и защита',
+        items: [
+          { id: 'oa-rod', label: 'Улучшенная удочка Tide + крючки/наживка', qty: '1 комплект', critical: true },
+          { id: 'oa-journal', label: 'Fishing Journal (отслеживать пойманные виды)', qty: '1 шт' },
+          { id: 'oa-weapon', label: 'Оружие ближнего боя или трезубец от хищников', qty: '1 шт' },
+        ],
+      },
+    ],
+  },
 ];
 
 export const WIKI_ARTICLES: WikiArticle[] = [
@@ -637,7 +731,7 @@ export const WIKI_ARTICLES: WikiArticle[] = [
     summary:
       'Как не потерять вещи после смерти, как работает перенос экипировки с могилы и как открыть дополнительные слоты аксессуаров.',
     keyTakeaway:
-      'Не забудьте докачать Accessories Compatibility Layer — он склеивает слоты Artifacts, Trinkets и рюкзаков без пропадающих предметов.',
+      'Если вы играете с Lost Relics, удалите файл accessories_compat_layer из mods — иначе возникает краш при проверке слотов на сущностях Tide.',
     relatedChapterId: 'ch-start',
     relatedQuestId: 'q-start-backpack',
     blocks: [
@@ -656,6 +750,128 @@ export const WIKI_ARTICLES: WikiArticle[] = [
         title: 'Если нужно проверить производительность после долгих полётов',
         command: '/spark tps',
         description: 'Показывает текущий TPS сервера/одиночки и помогает сразу увидеть, не перегружает ли генерация новых чанков игру.',
+      },
+    ],
+  },
+  {
+    id: 'wiki-metals',
+    title: 'Металлы и сплавы: Mythic Metals и Alloy Forgery',
+    mod: 'Mythic Metals · Mythic Upgrades · Alloy Forgery',
+    category: 'Боёвка и магия',
+    summary:
+      'Быстрая шпаргалка по тирам кузницы Alloy Forge, лучшим рудам из шахт и пассивным бонусам брони.',
+    keyTakeaway:
+      'Высшие сплавы (Celestium, Metallurgium, Star Platinum) выплавляются только в кузнице Alloy Forge 2–3 тира, а не в обычной печке.',
+    relatedChapterId: 'ch-rpg',
+    relatedQuestId: 'q-rpg-alloys',
+    blocks: [
+      {
+        type: 'table',
+        title: 'Ступени кузницы Alloy Forge',
+        headers: ['Тир', 'Материал корпуса', 'Что даёт'],
+        rows: [
+          ['Tier 1', 'Кирпичи (Bricks)', 'Удвоение базовых руд, бронза и сталь'],
+          ['Tier 2', 'Глубинный сланец / призмарин', 'Продвинутые сплавы и экономия топлива'],
+          ['Tier 3', 'Чёрный камень / эндстоун', 'Эндгейм-сплавы Mythic Metals (Metallurgium, Celestium)'],
+        ],
+      },
+      {
+        type: 'steps',
+        title: 'Рекомендуемый путь по броне',
+        items: [
+          'На старте собирайте Aquite, Bronze или Silver — они встречаются неглубоко и лучше железа.',
+          'К середине игры выходите на Mithril, Adamantite, Orichalcum или Carmot (бонусные сердца HP).',
+          'Перед драконом и Ad Astra улучшите сет через кузнечные шаблоны Mythic Upgrades или DragonLoot.',
+          'Если рецепты нескольких рудных модов совпали — переключайте нужный результат стрелкой Polymorph.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'wiki-enchanting',
+    title: 'Чары без рандома: Enchanting Infuser и Universal Enchants',
+    mod: 'Enchanting Infuser · Universal Enchants · AttributeFix',
+    category: 'База и комфорт',
+    summary:
+      'Как точно собирать нужные зачарования за опыт, снимать проклятия и почему статы оружия больше не упираются в ванильный потолок.',
+    keyTakeaway:
+      'Advanced Enchanting Infuser позволяет вручную выбирать даже сокровищные чары (Mending) и снимать лишние зачарования прямо со снаряжения.',
+    relatedChapterId: 'ch-start',
+    relatedQuestId: 'q-start-enchanting',
+    blocks: [
+      {
+        type: 'formula',
+        title: 'Апгрейд зачарования на базе',
+        chain: ['15 книжных полок', 'Enchanting Infuser', 'Снятие мусорных чар', 'Advanced Infuser (Mending / Frost Walker)'],
+      },
+      {
+        type: 'steps',
+        title: 'Что меняют Universal Enchants и AttributeFix',
+        items: [
+          'Universal Enchants снимает искусственные запреты: легче совмещать типы защиты, Infinity + Mending и чаровать нестандартное оружие.',
+          'AttributeFix убирает жёсткий ванильный лимит характеристик, чтобы броня Mythic Metals, реликвии и аффиксы Tiered More честно суммировались.',
+          'Enchantment Descriptions показывает краткое описание каждого чара прямо при наведении на книгу.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'wiki-raids-mobs',
+    title: 'Опасные мобы: Overhaul-серия и усиленные рейды',
+    mod: 'Creeper/Spider/Golem Overhaul · Illager Invasion · Takes a Pillage',
+    category: 'Измерения и боссы',
+    summary:
+      'Разбор новых повадок привычных врагов, чтобы не попадать в засады в пещерах, джунглях и во время защиты деревни.',
+    keyTakeaway:
+      'В рейдах Illager Invasion сначала выбивайте магов и алхимиков на дистанции из лука — они лечат и усиливают остальную волну.',
+    relatedChapterId: 'ch-realms',
+    relatedQuestId: 'q-rlm-golems',
+    blocks: [
+      {
+        type: 'table',
+        title: 'Как противодействовать новым мобам',
+        headers: ['Мод', 'Главная угроза', 'Контрмера'],
+        rows: [
+          ['Creeper Overhaul', 'Быстрые биомные варианты и особые эффекты взрыва', 'Щит, дистанция и хорошее освещение'],
+          ['Spider Overhaul', 'Усиленные засады в тесных пещерах и лесах', 'Не лезть в узкие проходы без меча с широким взмахом'],
+          ['Illager Invasion', 'Алхимики, архимаги, ловушки и усиленные волны', 'Фокус магов из лука, молоко от яда'],
+          ['Golem Overhaul', 'Наоборот, ваш союзник!', 'Ставьте големов на периметре деревни и ферм'],
+        ],
+      },
+      {
+        type: 'tip',
+        title: 'Безопасный фарм рейдов',
+        text: 'Никогда не запускайте Bad Omen в своей главной деревне с библиотекарями Better Village — лучше отведите рейд к отдельной укреплённой заставе.',
+      },
+    ],
+  },
+  {
+    id: 'wiki-cc-tweaked',
+    title: 'Компьютеры CC: Tweaked: первые скрипты для базы',
+    mod: 'CC: Tweaked · PeripheralWorks · Tom’s Peripherals',
+    category: 'Техно и AE2',
+    summary:
+      'Стартовая шпаргалка по Lua-терминалам, мониторам энергии и черепашкам-шахтёрам для автоматизации базы.',
+    keyTakeaway:
+      'Чтобы черепашка (Mining Turtle) начала двигаться и копать, её обязательно нужно заправить топливом командой refuel all.',
+    relatedChapterId: 'ch-tech',
+    relatedQuestId: 'q-tech-cc',
+    blocks: [
+      {
+        type: 'steps',
+        title: 'Быстрый старт за 5 минут',
+        items: [
+          'Поставьте Computer или Advanced Computer рядом с монитором (Monitor 3×2 или 4×3 блока).',
+          'Соедините компьютер с энергоячейкой Powah или ME-сетью через Wired Modem и кабель.',
+          'Проверьте точное имя подключённого блока командой `peripherals` прямо в консоли компьютера.',
+          'Назовите скрипт `startup.lua` — тогда табло или автоматика будут запускаться сами при прогрузке чанка.',
+        ],
+      },
+      {
+        type: 'command',
+        title: 'Базовая команда в консоли черепашки',
+        command: 'refuel all',
+        description: 'Сжигает уголь или лавовые вёдра из инвентаря черепашки и пополняет её запас ходов.',
       },
     ],
   },

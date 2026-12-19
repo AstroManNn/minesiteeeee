@@ -97,7 +97,7 @@ export const EARLY_CHAPTERS: Chapter[] = [
         nuances: [
           'Traveler\'s Backpack имеет встроенный сетчатый верстак 3×3, два бака для воды/лавы (по 3–6 вёдер) и кнопки сортировки.',
           'Умирать не так страшно: YAGM (Yet Another Gravestone Mod) складывает все вещи в надгробие. Обязательно заберите их с точки смерти.',
-          'С установленным мостом Accessories Compatibility Layer рюкзак корректно отображается на спине и не конфликтует с амулетами.',
+          'Если играете с модом Lost Relics, удалите accessories_compat_layer — рюкзак и аксессуары всё равно работают через Trinkets и Accessories без крашей.',
         ],
         tip: 'Полезно держать в одном баке рюкзака воду — чтобы тушить лаву в шахте и делать обсидиан на месте.',
         prerequisites: ['q-start-tree'],
@@ -198,6 +198,59 @@ export const EARLY_CHAPTERS: Chapter[] = [
           'Осторожно: во время путешествий около деревень могут спавниться рейдеры из Illager Invasion и Takes a Pillage — лучше защищать торговые залы стенами и големами (Golem Overhaul).',
         ],
         prerequisites: ['q-start-waystones'],
+      },
+      {
+        id: 'q-start-rei',
+        chapterId: 'ch-start',
+        title: 'Справочник рецептов REI: поиск, фильтры и закладки',
+        mod: 'Roughly Enough Items (REI)',
+        difficulty: 'Новичок',
+        category: 'Основы',
+        estimatedTime: '5 мин',
+        summary:
+          'Освойте горячие клавиши и фильтры REI, чтобы за секунду находить крафты, источники руд и рецепты из любого из 200 модов.',
+        whyItMatters:
+          'В сборке десятки сплавов, машин и артефактов. Без поиска по @моду и #тегу вы будете постоянно теряться в верстаке и печках.',
+        steps: [
+          { id: 's-rei-1', label: 'Наведите на любой предмет в инвентаре и нажмите R — откроется рецепт его крафта' },
+          { id: 's-rei-2', label: 'Нажмите U, чтобы посмотреть все способы использования предмета (в печах, сплавах, AE2)' },
+          { id: 's-rei-3', label: 'Нажмите A на важном предмете, чтобы закрепить его в левой панели избранного' },
+          { id: 's-rei-4', label: 'Попробуйте поиск с префиксом @mythicmetals, @ad_astra или @powah в нижней строке REI' },
+        ],
+        keyItems: ['Клавиши R / U / A', 'Фильтр @mod_id', 'Фильтр #tag'],
+        nuances: [
+          'Двойной клик по строке поиска REI включает жёлтую рамку — подсвечивает подходящие предметы прямо в открытом сундуке!',
+          'Используйте Polymorph, если два мода добавляют одинаковый крафт: над слотом результата появится кнопка переключения.',
+        ],
+        tip: 'Для быстрого поиска руд впишите в REI `$ores` или `#c:ores`, а для всех сплавов Alloy Forgery — `@alloy_forgery`.',
+        prerequisites: ['q-start-setup'],
+      },
+      {
+        id: 'q-start-map',
+        chapterId: 'ch-start',
+        title: 'Навигация, метки смерти и предгенерация Chunky',
+        mod: 'JourneyMap · Chunky · Spark',
+        difficulty: 'Новичок',
+        category: 'Комфорт',
+        estimatedTime: '10 мин',
+        summary:
+          'Настройте миникарту, научитесь организовывать путевые точки по цветам и заранее прогружать мир для стабильного FPS.',
+        whyItMatters:
+          'Крупные данжи When Dungeons Arise и новые биомы тяжело генерируются на лету при полёте на элитрах. Chunky убирает фризы навсегда.',
+        steps: [
+          { id: 's-jmap-1', label: 'Откройте карту клавишей J и создайте метки для базы, ближайшей деревни и пещеры с рудой' },
+          { id: 's-jmap-2', label: 'Проверьте автометки смерти (Death Points) — после возврата за вещами удаляйте старые, чтобы не засорять экран' },
+          { id: 's-jmap-3', label: 'Настройте масштаб миникарты и включите отображение слоёв пещер в JourneyMap' },
+          { id: 's-jmap-4', label: 'Запустите предгенерацию мира вокруг спавна командой /chunky radius 1500 и /chunky start' },
+        ],
+        keyItems: ['JourneyMap (J)', 'Путевые точки (Waypoints)', 'Chunky'],
+        nuances: [
+          'Лучше ставить метки разными цветами: зелёный для базы и Waystones, красный для боссов, синий для данжей и подводных руин.',
+          'Предгенерацию Chunky можно ставить на паузу (/chunky pause) и продолжать позже без потери прогресса.',
+        ],
+        command: '/chunky radius 1500',
+        tip: 'Если в мире начались подлагивания, запустите `/spark tps` — сразу видно, нагружает ли сервер генерация чанков или мобы.',
+        prerequisites: ['q-start-setup'],
       },
     ],
   },
@@ -343,6 +396,57 @@ export const EARLY_CHAPTERS: Chapter[] = [
         ],
         prerequisites: ['q-start-setup'],
       },
+      {
+        id: 'q-cozy-aquatic',
+        chapterId: 'ch-cozy',
+        title: 'Океаны и редкий улов: Hybrid Aquatic и глубоководная рыбалка',
+        mod: 'Hybrid Aquatic · Tide',
+        difficulty: 'Средний',
+        category: 'Исследование',
+        estimatedTime: '20 мин',
+        summary:
+          'Исследуйте живые коралловые рифы и морские бездны, собирая ракушки, жемчуг и редкую рыбу в журнал Tide.',
+        whyItMatters:
+          'Океаны перестают быть пустой водой: здесь водятся акулы, скаты, медузы, крабы и глубоководные трофеи, нужные для кухни и декора.',
+        steps: [
+          { id: 's-aq-1', label: 'Скрафтите улучшенную удочку Tide и подготовьте наживку для океанского биома' },
+          { id: 's-aq-2', label: 'Возьмите зелья водного дыхания (или чары Подводник) и спуститесь к рифам Hybrid Aquatic' },
+          { id: 's-aq-3', label: 'Выловите минимум 5 уникальных морских видов и проверьте их отметки в Fishing Journal' },
+          { id: 's-aq-4', label: 'Найдите в океане раковины/жемчуг и приготовьте морское блюдо в кастрюле Farmer\'s Delight' },
+        ],
+        keyItems: ['Fishing Journal (Tide)', 'Водное дыхание', 'Глубоководный улов'],
+        nuances: [
+          'Осторожно с крупными хищниками Hybrid Aquatic (акулы, пираньи) — на ранней броне они быстро пробивают HP.',
+          'Некоторые редкие виды Tide ловятся исключительно ночью, в дождь или на глубине ниже Y=0 в затопленных пещерах.',
+        ],
+        tip: 'Полезно держать в инвентаре дверь или ведёрко воды не спасёт — именно зачарование Respiration и Aqua Affinity делают разведку океанов комфортной.',
+        prerequisites: ['q-cozy-tide'],
+      },
+      {
+        id: 'q-cozy-shrubs',
+        chapterId: 'ch-cozy',
+        title: 'Сад, картины и эстетика зелий на базе',
+        mod: 'Serene Shrubbery · Cozy Home · Too Many Paintings · Beautiful Potions',
+        difficulty: 'Новичок',
+        category: 'Комфорт',
+        estimatedTime: '15 мин',
+        summary:
+          'Разбейте цветущий сад вокруг дома, оформите алхимическую комнату и украсьте стены новыми полотнами.',
+        whyItMatters:
+          'Когда между походами по боссам хочется выдохнуть, эти четыре мода превращают коробку с сундуками в уютный жилой особняк.',
+        steps: [
+          { id: 's-sh-1', label: 'Соберите цветущие кустарники и растения из Serene Shrubbery во время прогулок по лесам и лугам' },
+          { id: 's-sh-2', label: 'Поставьте столы, кресла и полки из Lucky\'s Cozyhome Refurnished в общей комнате базы' },
+          { id: 's-sh-3', label: 'Повесьте несколько новых картин из Too Many Paintings (меняются ПКМ или перестановкой)' },
+          { id: 's-sh-4', label: 'Сварите зелья огнестойкости, ночного зрения и исцеления — оцените уникальные флаконы Beautiful Potions' },
+        ],
+        keyItems: ['Кусты Serene Shrubbery', 'Мебель Cozy Home', 'Флаконы Beautiful Potions'],
+        nuances: [
+          'С модом Beautiful Potions каждое зелье легко отличить в хотбаре прямо по форме и узору бутылочки, даже не читая название.',
+          'Ножницы и костная мука позволяют быстро размножать большинство декоративных растений Serene Shrubbery.',
+        ],
+        prerequisites: ['q-cozy-home'],
+      },
     ],
   },
   {
@@ -436,7 +540,7 @@ export const EARLY_CHAPTERS: Chapter[] = [
         whyItMatters:
           'Бижутерия даёт пассивные способности, которые часто сильнее самой брони: ночное зрение, защита от падения, дополнительное здоровье и прибавка к силе магии.',
         steps: [
-          { id: 's-acc-1', label: 'Убедитесь, что установлен мост Accessories Compatibility Layer (без него Trinkets и Accessories конфликтуют)' },
+          { id: 's-acc-1', label: 'Проверьте, что Trinkets и Accessories стоят вместе (если используете Lost Relics — удалите accessories_compat_layer)' },
           { id: 's-acc-2', label: 'Откройте меню слотов аксессуаров рядом с портретом персонажа в инвентаре' },
           { id: 's-acc-3', label: 'Скрафтите Jeweler\'s Kit (набор ювелира) или ищите драгоценные камни в данжах для колец/ожерелий Jewelry' },
           { id: 's-acc-4', label: 'Добудьте первые реликвии Artifacts из подземных лагерей (camps) и сундуков данжей' },
@@ -446,7 +550,7 @@ export const EARLY_CHAPTERS: Chapter[] = [
           'В Artifacts часто встречаются мимики (сундуки-монстры в подземных лагерях) — проверяйте сундук ударом или луком, прежде чем открывать!',
           'Jewelry и Additional RPG Jewelry отлично бустят как физические характеристики, так и конкретные школы магии.',
         ],
-        warning: 'Без Accessories Compatibility Layer часть колец и рюкзак могут не надеваться или пропадать из слотов.',
+        warning: 'При установленном Lost Relics файл accessories_compat_layer вызывает краш при входе в мир — лучше убрать именно compat-слой.',
         prerequisites: ['q-start-backpack'],
       },
       {
@@ -546,6 +650,57 @@ export const EARLY_CHAPTERS: Chapter[] = [
         ],
         warning: 'Gobber 2 способен полностью «сломать» сложность Twilight Forest и ранних боссов — лучше не спешить с ним.',
         prerequisites: ['q-rpg-alloys'],
+      },
+      {
+        id: 'q-rpg-lostrelics',
+        chapterId: 'ch-rpg',
+        title: 'Lost Relics и Soulscraft: редкие реликвии без крашей',
+        mod: 'Lost Relics · Trinkets · Accessories · Tarnished Legacy',
+        difficulty: 'Продвинутый',
+        category: 'Лут и руды',
+        estimatedTime: '20 мин',
+        summary:
+          'Добудьте уникальные амулеты Lost Relics и трофеи в духе Tarnished Legacy, избежав известного конфликта слотов бижутерии.',
+        whyItMatters:
+          'Реликвии из Lost Relics дают сильные пассивные способности и хорошо сочетаются с кольцами Jewelry и броней Mythic Metals.',
+        steps: [
+          { id: 's-lr-1', label: 'Перед стартом убедитесь, что файл accessories_compat_layer удалён из папки mods (оставьте Lost Relics, Trinkets и Accessories)' },
+          { id: 's-lr-2', label: 'Исследуйте сундуки данжей, храмов и подводных структур в поисках первых реликвий Lost Relics' },
+          { id: 's-lr-3', label: 'Проверьте крафты и экипировку из Soulscraft: Tarnished Legacy через поиск @soulscraft в REI' },
+          { id: 's-lr-4', label: 'Скомбинируйте реликвии в слотах Trinkets/Accessories с бижутерией на урон, HP или защиту' },
+        ],
+        keyItems: ['Реликвии Lost Relics', 'Слоты Trinkets / Accessories', 'Снаряжение Tarnished Legacy'],
+        nuances: [
+          'Известная причина краша в этой сборке: конфликт `accessories_compat_layer` с `lostrelics` при проверке слотов на рыбах (`tide:iron_tetra`). Если играете с Lost Relics — держите compat-слой выключенным.',
+          'Проверяйте в инвентаре обе вкладки слотов аксессуаров (Trinkets и Accessories), чтобы не оставить пустыми полезные ячейки.',
+        ],
+        warning: 'Если мир вылетает с ошибкой WrappedTrinketComponent.isEquipped — удалите только файл accessories_compat_layer из mods.',
+        prerequisites: ['q-rpg-accessories'],
+      },
+      {
+        id: 'q-rpg-bows',
+        chapterId: 'ch-rpg',
+        title: 'Стрелковый билд: Simply Bows и Too Many Bows',
+        mod: 'Simply Bows · Too Many Bows · Ranged Weapon API',
+        difficulty: 'Средний',
+        category: 'Бой и RPG',
+        estimatedTime: '15 мин',
+        summary:
+          'Подберите специализированный лук для летающих боссов (Дракон, Ur-Ghast, Night Lich) и настройте чары без случайности.',
+        whyItMatters:
+          'Ближний бой не достаёт до многих боссов сборки. Сильный лук из Too Many Bows или Simply Bows закрывает весь воздух и дальние фазы.',
+        steps: [
+          { id: 's-bow-1', label: 'Введите @simplybows и @too_many_bows в REI, чтобы сравнить урон и особые эффекты луков' },
+          { id: 's-bow-2', label: 'Скрафтите или найдите в данже первый лук с дополнительным эффектом (заморозка, поджог, мультивыстрел или пробитие)' },
+          { id: 's-bow-3', label: 'Наложите Power, Infinity/Mending и Unbreaking через Enchanting Infuser (Universal Enchants позволяет сочетать их)' },
+          { id: 's-bow-4', label: 'Перекуйте лук в Reforging Station (Tiered More) на бонус к урону снарядов или криту' },
+        ],
+        keyItems: ['Луки Simply Bows / Too Many Bows', 'Power V', 'Infinity + Mending (Universal Enchants)'],
+        nuances: [
+          'Благодаря Ranged Weapon API и Universal Enchants особые луки корректно поддерживают чары и отображаются в атрибутах.',
+          'Против Night Lich и Dragon лучше всего заходят луки с высокой скоростью натяжения и чистым уроном по одной цели.',
+        ],
+        prerequisites: ['q-rpg-weapons', 'q-start-enchanting'],
       },
     ],
   },
