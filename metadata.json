@@ -1,0 +1,6 @@
+{
+  "name": "Квест-бук сборки 1.21.1",
+  "description": "Подробный интерактивный квест-бук, гайд и трекер прогрессии для сборки Minecraft 1.21.1 Fabric (около 200 модов).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

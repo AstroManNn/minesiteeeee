@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #101214;
+  --color-surface: #171a1e;
+  --color-surface-raised: #1e2228;
+  --color-hairline: #282d36;
+  --color-hairline-strong: #363d4a;
+  --color-ink: #edebe6;
+  --color-ink-muted: #989ea8;
+  --color-ink-subtle: #6d737e;
+  --color-amber: #d49b42;
+  --color-amber-hover: #e2ad58;
+  --color-emerald: #3e9b6c;
+  --color-terracotta: #d06652;
+}
+
+html {
+  background-color: var(--color-obsidian);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  letter-spacing: 0.006em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Restrained custom scrollbars matching obsidian surfaces */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101214;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2c323d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4554;
+}
+
+/* Subtle obsidian ambient backdrop for depth without gaudy gradients */
+.codex-bg {
+  background-color: #101214;
+  background-image:
+    radial-gradient(ellipse 900px 480px at 82% -8%, rgba(212, 155, 66, 0.065), transparent 65%),
+    radial-gradient(ellipse 700px 420px at 14% 18%, rgba(62, 155, 108, 0.035), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* Subtle focus highlight when jumping to a quest via prerequisites or Command Palette */
+@keyframes quest-focus-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 155, 66, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(212, 155, 66, 0.25);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 155, 66, 0);
+  }
+}
+
+.quest-highlight-pulse {
+  animation: quest-focus-ring 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth glass surface for sticky chrome & overlays */
+.surface-glass {
+  background: rgba(16, 18, 20, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
